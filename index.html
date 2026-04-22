@@ -75,6 +75,35 @@
     </div>
   </section>
 
+  <section id="sobre-mi" class="about">
+    <div class="container about-content">
+      <div class="about-image">
+        <div class="about-avatar">DA</div>
+      </div>
+      <div class="about-text">
+        <span class="label-hud section-tag">Sobre Mí</span>
+        <h2 class="headline-xl section-title">Tu socio en automatización</h2>
+        <p class="body-lg">
+          Diseño y desarrollo soluciones de IA que transforman la manera en que trabajas. Con más de 5 años especializándome en agentes autonomous y automatizaciones, ayudo a negocios a escalar sin contratar más personas.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-value">50+</div>
+            <div class="stat-label">Proyectos completados</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">Disponibilidad de agentes</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Enfoque en IA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="servicios" class="services">
     <div class="container">
       <div class="section-header">
@@ -227,35 +256,6 @@
             </div>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="sobre-mi" class="about">
-    <div class="container about-content">
-      <div class="about-image">
-        <div class="about-avatar">DA</div>
-      </div>
-      <div class="about-text">
-        <span class="label-hud section-tag">Sobre Mí</span>
-        <h2 class="headline-xl section-title">Tu socio en automatización</h2>
-        <p class="body-lg" style="color: var(--on-surface-variant); margin-top: 16px;">
-          Diseño y desarrollo soluciones de IA que transforman la manera en que trabajas. Con más de 5 años especializándome en agentes autonomous y automatizaciones, ayudo a negocios a escalar sin contratar más personas.
-        </p>
-        <div class="about-stats">
-          <div class="stat">
-            <div class="stat-value">50+</div>
-            <div class="stat-label">Proyectos completados</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">24/7</div>
-            <div class="stat-label">Disponibilidad de agentes</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">100%</div>
-            <div class="stat-label">Enfoque en IA</div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -709,12 +709,14 @@
       });
     });
 
-    // Particles animation
+    // Light Cycles Canvas - Tron Legacy Inspired
     const canvas = document.getElementById('particles-canvas');
     const ctx = canvas.getContext('2d');
     
-    let particles = [];
-    const particleCount = 80;
+    let cyclePaths = [];
+    let glowDots = [];
+    const pathCount = 6;
+    const trailLength = 80;
     
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -724,69 +726,205 @@
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
     
-    class Particle {
+    class LightCycle {
       constructor() {
         this.reset();
       }
       
       reset() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.3;
-        this.vy = (Math.random() - 0.5) * 0.3;
-        this.size = Math.random() * 2 + 0.5;
-        this.opacity = Math.random() * 0.3 + 0.1;
+        const side = Math.random() > 0.5 ? 'vertical' : 'horizontal';
+        
+        if (side === 'vertical') {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() > 0.5 ? 0 : canvas.height;
+          this.vx = (Math.random() - 0.5) * 3;
+          this.vy = this.y === 0 ? Math.random() * 2 + 1 : -(Math.random() * 2 + 1);
+        } else {
+          this.x = Math.random() > 0.5 ? 0 : canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.vx = this.x === 0 ? Math.random() * 2 + 1 : -(Math.random() * 2 + 1);
+          this.vy = (Math.random() - 0.5) * 3;
+        }
+        
+        this.trail = [];
+        this.color = Math.random() > 0.7 ? '#b400ff' : '#00f0ff';
+        this.glowIntensity = Math.random() * 0.5 + 0.5;
       }
       
       update() {
+        this.trail.push({ x: this.x, y: this.y, alpha: 1 });
+        
+        if (this.trail.length > trailLength) {
+          this.trail.shift();
+        }
+        
+        this.trail.forEach((point, i) => {
+          point.alpha = i / this.trail.length;
+        });
+        
         this.x += this.vx;
         this.y += this.vy;
         
-        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+        const margin = 50;
+        if (this.x < -margin || this.x > canvas.width + margin || 
+            this.y < -margin || this.y > canvas.height + margin) {
           this.reset();
         }
       }
       
       draw() {
+        if (this.trail.length < 2) return;
+        
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(195, 245, 255, ${this.opacity})`;
+        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+        
+        for (let i = 1; i < this.trail.length; i++) {
+          const point = this.trail[i];
+          ctx.lineTo(point.x, point.y);
+        }
+        
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        
+        const gradient = ctx.createLinearGradient(
+          this.trail[0].x, this.trail[0].y,
+          this.trail[this.trail.length - 1].x, this.trail[this.trail.length - 1].y
+        );
+        
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        
+        const head = this.trail[this.trail.length - 1];
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
         ctx.fill();
+        
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = 0.3;
+        ctx.fill();
+        ctx.globalAlpha = 1;
       }
     }
     
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
+    class GlowDot {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.4;
+        this.vy = (Math.random() - 0.5) * 0.4;
+        this.size = Math.random() * 2 + 0.5;
+        this.pulse = Math.random() * Math.PI * 2;
+        this.color = Math.random() > 0.5 ? '#00f0ff' : '#b400ff';
+      }
+      
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.pulse += 0.03;
+        
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      
+      draw() {
+        const alpha = (Math.sin(this.pulse) * 0.15 + 0.25) * this.size;
+        
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = alpha * 0.3;
+        ctx.fill();
+        
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
     }
     
-    function connectParticles() {
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+    for (let i = 0; i < pathCount; i++) {
+      cyclePaths.push(new LightCycle());
+    }
+    
+    for (let i = 0; i < 50; i++) {
+      glowDots.push(new GlowDot());
+    }
+    
+    function connectPaths() {
+      for (let i = 0; i < cyclePaths.length; i++) {
+        const path = cyclePaths[i];
+        if (path.trail.length < 2) continue;
+        
+        const head = path.trail[path.trail.length - 1];
+        
+        for (let j = 0; j < glowDots.length; j++) {
+          const dot = glowDots[j];
+          const dx = head.x - dot.x;
+          const dy = head.y - dot.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
           
-          if (distance < 150) {
+          if (dist < 120) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(195, 245, 255, ${0.1 * (1 - distance / 150)})`;
+            ctx.moveTo(head.x, head.y);
+            ctx.lineTo(dot.x, dot.y);
+            ctx.strokeStyle = path.color;
             ctx.lineWidth = 0.5;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.globalAlpha = 0.15 * (1 - dist / 120);
             ctx.stroke();
+            ctx.globalAlpha = 1;
           }
         }
       }
     }
     
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function drawGrid() {
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.03)';
+      ctx.lineWidth = 1;
       
-      particles.forEach(p => {
-        p.update();
-        p.draw();
+      const gridSize = 40;
+      
+      for (let x = 0; x < canvas.width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      
+      for (let y = 0; y < canvas.height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+    }
+    
+    function animate() {
+      ctx.fillStyle = 'rgba(5, 5, 8, 0.15)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      drawGrid();
+      
+      glowDots.forEach(dot => {
+        dot.update();
+        dot.draw();
       });
       
-      connectParticles();
+      cyclePaths.forEach(path => {
+        path.update();
+        path.draw();
+      });
+      
+      connectPaths();
+      
       requestAnimationFrame(animate);
     }
     
