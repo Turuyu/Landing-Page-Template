@@ -9,14 +9,23 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23121315' width='100' height='100'/><text y='.9em' font-size='90' fill='%23c3f5ff'>◈</text></svg>">
 </head>
 <body>
+  <canvas id="particles-canvas"></canvas>
   <nav class="nav">
     <div class="container nav-content">
       <a href="#" class="nav-logo">◈ ARCHITECT</a>
+      <button class="nav-toggle" aria-label="Menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
       <ul class="nav-links">
-        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#problemas">Problemas</a></li>
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#sobre-mi">Sobre Mí</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#pricing">Precios</a></li>
+        <li><a href="#contacto" class="nav-cta">Contacto</a></li>
       </ul>
     </div>
   </nav>
@@ -251,6 +260,370 @@
     </div>
   </section>
 
+  <section id="problemas" class="problems">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-hud section-tag">El Problema</span>
+        <h2 class="headline-xl section-title">¿Sientes que tu negocio se<br>estanca?</h2>
+        <p class="body-lg section-description">
+          Estos son los síntomas más comunes que veo en negocios que no han implementado IA.
+        </p>
+      </div>
+
+      <div class="problems-grid">
+        <article class="problem-card">
+          <div class="problem-number">01</div>
+          <h3 class="problem-title">Procesos manuales repetitivos</h3>
+          <p class="problem-description">
+            Dedicas horas cada semana a tareas que podrían ejecutarse automáticamente: responder emails, actualizar hojas de cálculo, generar reportes.
+          </p>
+        </article>
+
+        <article class="problem-card">
+          <div class="problem-number">02</div>
+          <h3 class="problem-title">Leads que se pierden</h3>
+          <p class="problem-description">
+            Clientes potenciales contactan y no reciben respuesta inmediata. Mientras tanto, tu competencia ya los está atendiendo.
+          </p>
+        </article>
+
+        <article class="problem-card">
+          <div class="problem-number">03</div>
+          <h3 class="problem-title">Escalar significa contratar</h3>
+          <p class="problem-description">
+            Cada nuevo cliente o proyecto requiere más personal. El costo de crecimiento es lineal y predecible: más clientes = más gastos.
+          </p>
+        </article>
+
+        <article class="problem-card">
+          <div class="problem-number">04</div>
+          <h3 class="problem-title">Información dispersa</h3>
+          <p class="problem-description">
+            Tus datos están en múltiples plataformas y no hablar entre sí. Tomar decisiones requiere consolidar información manualmente.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" class="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-hud section-tag">Proceso</span>
+        <h2 class="headline-xl section-title">Cómo transformamos<br>tu negocio</h2>
+        <p class="body-lg section-description">
+          Un enfoque sistemático para implementar soluciones de IA que realmente funcionan.
+        </p>
+      </div>
+
+      <div class="process-timeline">
+        <div class="process-step">
+          <div class="step-marker">
+            <span class="step-number">01</span>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">Diagnóstico</h3>
+            <p class="step-description">
+              Analizamos tus procesos actuales, identificamos cuellos de botella y mapeamos oportunidades de automatización. Primeiro, entendemos antes de actuar.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="step-marker">
+            <span class="step-number">02</span>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">Diseño de Solución</h3>
+            <p class="step-description">
+              Creamos un blueprint técnico con arquitectura, flujos y tecnologías. Definiendo exactamente qué we'll build y cómo se integra con tu ecosistema.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="step-marker">
+            <span class="step-number">03</span>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">Implementación</h3>
+            <p class="step-description">
+              Desarrollamos y desplegamos la solución en producción. Iteramos rápido, probamos con datos reales y aseguramos que todo funcione.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="step-marker">
+            <span class="step-number">04</span>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">Optimización Continua</h3>
+            <p class="step-description">
+              Monitoreamos métricas,收集 feedback y mejoramos continuamente. Tu solución evoluciona con tu negocio.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="tech-stack">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-hud section-tag">Stack Tecnológico</span>
+        <h2 class="headline-xl section-title">Herramientas que<br>utilizamos</h2>
+      </div>
+
+      <div class="stack-categories">
+        <div class="stack-category">
+          <h3 class="stack-category-title">Inteligencia Artificial</h3>
+          <div class="stack-items">
+            <span class="stack-item">OpenAI API</span>
+            <span class="stack-item">Anthropic Claude</span>
+            <span class="stack-item">LangChain</span>
+            <span class="stack-item">RAG Systems</span>
+            <span class="stack-item">Vector DBs</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <h3 class="stack-category-title">Backend</h3>
+          <div class="stack-items">
+            <span class="stack-item">Python</span>
+            <span class="stack-item">Node.js</span>
+            <span class="stack-item">FastAPI</span>
+            <span class="stack-item">PostgreSQL</span>
+            <span class="stack-item">AWS</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <h3 class="stack-category-title">Automatización</h3>
+          <div class="stack-items">
+            <span class="stack-item">n8n</span>
+            <span class="stack-item">Zapier</span>
+            <span class="stack-item">Make</span>
+            <span class="stack-item">Browser automations</span>
+            <span class="stack-item">Webhooks</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <h3 class="stack-category-title">Integraciones</h3>
+          <div class="stack-items">
+            <span class="stack-item">CRMs</span>
+            <span class="stack-item">APIs REST</span>
+            <span class="stack-item">GraphQL</span>
+            <span class="stack-item">Slack</span>
+            <span class="stack-item">Notion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonios" class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-hud section-tag">Testimonios</span>
+        <h2 class="headline-xl section-title">Lo que dicen<br>mis clientes</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">MR</div>
+            <div>
+              <h4 class="testimonial-name">María Rodríguez</h4>
+              <span class="testimonial-role">CEO, TechFlow</span>
+            </div>
+          </div>
+          <p class="testimonial-text">
+            "Implementamos un agente de IA que maneja el 80% de nuestro soporte. Los clientes quedan sorprendidos con la velocidad de respuesta. ROI en menos de 2 meses."
+          </p>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">JC</div>
+            <div>
+              <h4 class="testimonial-name">Juan Carlos</h4>
+              <span class="testimonial-role">Director, StartupX</span>
+            </div>
+          </div>
+          <p class="testimonial-text">
+            "Automatizamos nuestro proceso de lead qualification. Ahora nuestro equipo solo atiende leads listos para comprar. Incrementamos conversiones 3x."
+          </p>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">AL</div>
+            <div>
+              <h4 class="testimonial-name">Ana López</h4>
+              <span class="testimonial-role">Operations, RetailPro</span>
+            </div>
+          </div>
+          <p class="testimonial-text">
+            "Mi equipo ya no pierde tiempo en tareas repetitivas. Puedo escalar operaciones sin contratar. Los agentes trabajan 24/7 sin descansar."
+          </p>
+        </article>
+      </div>
+
+      <div class="trusted-by">
+        <span class="label-hud">Empresas que confían</span>
+        <div class="logos-placeholder">
+          <span>TechFlow</span>
+          <span>StartupX</span>
+          <span>RetailPro</span>
+          <span>DataSync</span>
+          <span>CloudBase</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-hud section-tag">Inversión</span>
+        <h2 class="headline-xl section-title">Modelos de<br>trabajo</h2>
+        <p class="body-lg section-description">
+          FLEXIBILIDAD PARA ADAPTARME A TU NECESIDAD. Elige el modelo que mejor se ajuste a tu situación.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="pricing-card">
+          <div class="pricing-header">
+            <h3 class="pricing-name">MVP Rápido</h3>
+            <p class="pricing-tagline">Para validar ideas</p>
+          </div>
+          <div class="pricing-price">
+            <span class="price-amount">$1,500</span>
+            <span class="price-period">proyecto</span>
+          </div>
+          <ul class="pricing-features">
+            <li>Agente básico o automatización simple</li>
+            <li>Integración con 1-2 plataformas</li>
+            <li>Documentación técnica</li>
+            <li>2 semanas de soporte</li>
+          </ul>
+          <a href="#contacto" class="btn btn-secondary pricing-btn">Solicitar presupuesto</a>
+        </article>
+
+        <article class="pricing-card featured">
+          <div class="pricing-badge">Más Popular</div>
+          <div class="pricing-header">
+            <h3 class="pricing-name">Proyecto Completo</h3>
+            <p class="pricing-tagline">Para soluciones integrales</p>
+          </div>
+          <div class="pricing-price">
+            <span class="price-amount">$3,000</span>
+            <span class="price-period">proyecto</span>
+          </div>
+          <ul class="pricing-features">
+            <li>Agente autonomous avanzado</li>
+            <li>Múltiples integraciones</li>
+            <li>Dashboard de monitoreo</li>
+            <li>1 mes de soporte</li>
+          </ul>
+          <a href="#contacto" class="btn btn-primary pricing-btn">Solicitar presupuesto</a>
+        </article>
+
+        <article class="pricing-card">
+          <div class="pricing-header">
+            <h3 class="pricing-name">Retainer Mensual</h3>
+            <p class="pricing-tagline">Para evolución continua</p>
+          </div>
+          <div class="pricing-price">
+            <span class="price-amount">$800</span>
+            <span class="price-period">/mes</span>
+          </div>
+          <ul class="pricing-features">
+            <li>Mejoras y optimizaciones continuas</li>
+            <li>Soporte prioritario</li>
+            <li>Nuevas automatizaciones</li>
+            <li>Monitoreo proactivo</li>
+          </ul>
+          <a href="#contacto" class="btn btn-secondary pricing-btn">Solicitar presupuesto</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-hud section-tag">FAQ</span>
+        <h2 class="headline-xl section-title">Preguntas<br>frecuentes</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-question">
+            ¿Cuánto tiempo toma implementar una solución?
+            <span class="faq-icon"></span>
+          </summary>
+          <p class="faq-answer">
+            Depende de la complejidad. Un MVP básico toma 1-2 semanas. Soluciones más complejas (múltiples agentes, integraciones extensas) pueden tomar 4-8 semanas. Siempre entregamos en fases para que puedas ver progreso desde el día uno.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            ¿Qué pasa si no tengo conocimientos técnicos?
+            <span class="faq-icon"></span>
+          </summary>
+          <p class="faq-answer">
+            No necesitas saber código. Yo manejo toda la parte técnica. Tú solo defines qué necesitas y yo traduzco eso a soluciones funcionales. Además, entreno a tu equipo para que puedan usar y gestionar las herramientas.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            ¿Las soluciones se integran con mis sistemas actuales?
+            <span class="faq-icon"></span>
+          </summary>
+          <p class="faq-answer">
+            Sí, trabajo con prácticamente cualquier herramienta: CRMs (HubSpot, Salesforce), plataformas de email, hojas de cálculo, Slack, Notion, WhatsApp Business, y cualquier API REST. Si no existe integración directa, la creamos.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            ¿Qué nivel de soporte ofrecen después de entrega?
+            <span class="faq-icon"></span>
+          </summary>
+          <p class="faq-answer">
+            Incluyo soporte post-entrega en todos los proyectos. Además, ofrezco planes de retainer para optimización continua. Los agentes aprenden y mejoran con el tiempo, así que el valor aumenta.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            ¿Es seguro compartir datos de mi negocio?
+            <span class="faq-icon"></span>
+          </summary>
+          <p class="faq-answer">
+            Absolutamente. Uso infraestructura segura (AWS/GCP) con encriptación. Puedo trabajar con datos de prueba inicialmente. No comparto tu información con terceros y firmamos NDA si lo requieres.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            ¿Cómo mides el ROI de las automatizaciones?
+            <span class="faq-icon"></span>
+          </summary>
+          <p class="faq-answer">
+            Definimos KPIs juntos antes de empezar: horas ahorradas, leads convertidos, respuesta inmediata, errores eliminados. Implementamos dashboards para que veas el impacto en tiempo real.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section id="contacto" class="cta">
     <div class="container cta-content">
       <span class="label-hud section-tag">Contacto</span>
@@ -286,5 +659,138 @@
       </ul>
     </div>
   </footer>
+
+  <script>
+    // Mobile menu toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.problems-grid, .service-card, .project-card, .process-step, .stack-category, .testimonial-card, .pricing-card, .faq-item').forEach(el => {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('toggle', function() {
+        if (this.open) {
+          document.querySelectorAll('.faq-item').forEach(other => {
+            if (other !== this && other.open) {
+              other.open = false;
+            }
+          });
+        }
+      });
+    });
+
+    // Particles animation
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let particles = [];
+    const particleCount = 80;
+    
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.3;
+        this.vy = (Math.random() - 0.5) * 0.3;
+        this.size = Math.random() * 2 + 0.5;
+        this.opacity = Math.random() * 0.3 + 0.1;
+      }
+      
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
+      }
+      
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(195, 245, 255, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+    
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+    
+    function connectParticles() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance < 150) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(195, 245, 255, ${0.1 * (1 - distance / 150)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+    
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      
+      connectParticles();
+      requestAnimationFrame(animate);
+    }
+    
+    animate();
+  </script>
 </body>
 </html>
